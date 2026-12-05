@@ -1,31 +1,22 @@
-# Mike Olivares — ninja-ops-guy
+# Mike Olivares
 
-I build verification-first infrastructure: systems that treat *evidence* as the deliverable and treat honest non-claims as a feature, not a bug. Reliability engineering for AI-assisted software, adversarial ML research, and the tooling that connects them.
+**Manufacturing IT infrastructure and AI reliability engineering**
 
-## Flagship work
+I support the networks and Windows systems people depend on to keep a factory running. I built patching tools, documented recurring fixes, and mentored technicians as our team brought its ticket backlog from more than 170 to fewer than 20. [Production systems case study](https://ninja-ops-guy.github.io/theemrld-portfolio/#/case-study/production-systems)
 
-- **[RESIDUAL](https://github.com/ninja-ops-guy/residual-agent-harness)** — evidence-first reliability and control plane for AI-assisted engineering. Workers propose bounded work; the harness owns acceptance. Obligation DAGs, verifier-defined acceptance, tamper-evident receipts, spec-gated integration with exact-head attestation. **My main project.**
-- **[adversarial-clothing-pipeline](https://github.com/ninja-ops-guy/adversarial-clothing-pipeline)** — physical adversarial garment research: computational experiments, fabrication lane, preregistered evaluation with strict arm isolation.
-- **[techops-hero](https://github.com/ninja-ops-guy/techops-hero)** — roguelite IT help desk RPG; every ticket is a dungeon. Mobile-first single-page app.
-- **[Portfolio](https://github.com/ninja-ops-guy/theemrld-portfolio)** — [theemrld.github.io](https://ninja-ops-guy.github.io/theemrld-portfolio/)
+I also created and maintain **RESIDUAL**. It grew out of a question I recognize from site operations. When a worker says a job is done, what can the next person check? In RESIDUAL, an AI worker proposes a change, a verifier checks it, and the system records the decision. I use AI tools in development and own the design decisions and maintainer review. [RESIDUAL](https://github.com/ninja-ops-guy/residual-agent-harness) · [Project origin](https://github.com/ninja-ops-guy/residual-agent-harness/blob/main/docs/open-source/PROJECT_ORIGIN.md)
 
-## The RESIDUAL platform
+## Two examples from the engineering record
 
-| Repo | Role |
-|---|---|
-| [residual-agent-harness](https://github.com/ninja-ops-guy/residual-agent-harness) | Core harness, Command Station, Mission Control/WebVM, Factory |
-| [residual-spec](https://github.com/ninja-ops-guy/residual-spec) | Normative module specs MS-00..MS-08 + qualification plan |
-| [residual-sdk](https://github.com/ninja-ops-guy/residual-sdk) | Framework-agnostic Python SDK for run attestation |
-| [residual-langchain](https://github.com/ninja-ops-guy/residual-langchain) / [residual-crewai](https://github.com/ninja-ops-guy/residual-crewai) | Framework adapters |
-| [residual-case-studies](https://github.com/ninja-ops-guy/residual-case-studies) | Public corpus of failures behavioral evals miss |
+- **Safer installation, merged.** I changed the native setup so the service starts on a loopback address by default, keeps its state between sessions, and asks before adding a shell shortcut. The pull request shows the implementation and the regression checks. [Read the change](https://github.com/ninja-ops-guy/residual-agent-harness/pull/200)
+- **Worker recovery, research prototype.** In a scripted offline trial, the first worker returned “ready” for every input. A replacement recovered the failed check after a process restart. The run retained both the original failure and the corrected result. [Inspect the recorded run](https://github.com/ninja-ops-guy/residual-agent-harness/blob/8d94b39ddd27b38672ac2e0aa42f847999eb899e/evidence/shared-memory/recovery-demo.json) · [Review the prototype](https://github.com/ninja-ops-guy/residual-agent-harness/pull/573)
 
-## Background
+## Other work
 
-Site admin / IT infrastructure (networking, security), CCNA (Cisco), offensive & defensive security. Also make music as [raikouno](https://soundcloud.com/raikouno).
+- **Anki Vector.** I connected a voice command to a Windows game emulator and converted its video frames for a robot’s 184 × 96 display. My separate Vector project gives coding agents tools for controlling the robot at runtime. [Display implementation](https://github.com/ninja-ops-guy/streetfighter-for-vector/blob/085ed8bd5ad563bd7e6ecc7f427f6462406d0bc8/beam_video.py#L89-L135) · [Agent-control case study](https://ninja-ops-guy.github.io/theemrld-portfolio/#/case-study/vector-wirepod)
+- **Computer-vision research.** I set the screening criteria before evaluating 64 candidate designs. None qualified to advance, so I closed the experiment at that stage and published the result. [Experiment record](https://github.com/ninja-ops-guy/adversarial-clothing-pipeline/blob/main/evidence/d2-0007/stage1-screening-closure.json)
+- **TechOps Hero.** I turned the troubleshooting decisions I know from site support into a playable game. Its browser tests exercise what a player actually experiences, including whether a retry restores the campaign. [Play](https://ninja-ops-guy.github.io/techops-hero/) · [Game source](https://github.com/ninja-ops-guy/techops-hero)
 
-## How I work
+For RESIDUAL’s interfaces and integration examples, see the [specification](https://github.com/ninja-ops-guy/residual-spec), [Python SDK](https://github.com/ninja-ops-guy/residual-sdk), [LangChain adapter](https://github.com/ninja-ops-guy/residual-langchain), and [CrewAI adapter](https://github.com/ninja-ops-guy/residual-crewai).
 
-- Evidence integrity beats test passage — fail closed rather than inject fabricated values.
-- Verification is structural, not ceremonial: mutation-verified regression tests, attested base/head pairs, stated limits on every check.
-- Preregistration is a structural defense: hypotheses, seeds, and analysis boundaries are locked before an experiment opens.
-- Historical failures remain evidence even when later revisions pass.
+[Engineering portfolio](https://ninja-ops-guy.github.io/theemrld-portfolio/#/) · [Creative work on K Terminal](https://kterminal.site/)
